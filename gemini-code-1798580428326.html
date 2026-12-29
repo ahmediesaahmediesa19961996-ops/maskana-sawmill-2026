@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#23201d" />
+  <title>منشرة مسكنة الحديثة — هاتف</title>
+  <style>
+    :root {
+      --bg: #f4f2ee; --card: #ffffff; --ink: #1e2022; --muted: #63676d;
+      --accent: #8c6239; --accent-dark: #694726; --accent-soft: #f5efe8;
+      --border: #dfd8cf; --ok: #1f7a4d; --warn: #a65c14; --danger: #b42318;
+      --shadow: 0 3px 14px rgba(30, 32, 34, 0.06);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: rgba(140, 98, 57, 0.16); }
+    body { margin: 0; font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; padding-bottom: 84px; }
+    header.mobile-top { position: sticky; top: 0; z-index: 500; background: #23201d; color: #f6f3ee; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.18); }
+    header.mobile-top h1 { margin: 0; font-size: 1rem; color: #e6c69c; }
+    header.mobile-top .sub { font-size: 0.78rem; color: #d6cfc6; }
+    .top-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    main { padding: 12px; max-width: 960px; margin: 0 auto; }
+    .kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; box-shadow: var(--shadow); }
+    .kpi .label { color: var(--muted); font-size: 0.78rem; }
+    .kpi .val { font-size: 1.08rem; font-weight: 700; margin-top: 2px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; box-shadow: var(--shadow); margin-bottom: 12px; }
+    .card h3 { margin: 0 0 10px; font-size: 1rem; color: var(--accent-dark); }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    .sub-block { border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-top: 8px; background: #fcfbf9; }
+    label { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; font-weight: 600; }
+    .inline-check { flex-direction: row; align-items: center; gap: 8px; cursor: pointer; }
+    .inline-check input { width: auto; min-height: auto; }
+    input, select { width: 100%; min-height: 44px; padding: 9px 11px; border: 1px solid var(--border); border-radius: 10px; font-size: 16px; font-family: inherit; background: #fff; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    button { min-height: 42px; border: none; border-radius: 10px; padding: 9px 13px; font-size: 0.88rem; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-soft { background: var(--accent-soft); color: var(--accent-dark); border: 1px solid var(--border); }
+    .btn-warn { background: #fff7ed; color: var(--warn); border: 1px solid #fed7aa; }
+    .btn-danger { background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
+    .btn-sm { min-height: 36px; padding: 6px 10px; font-size: 0.8rem; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 560px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 8px 6px; text-align: right; vertical-align: middle; }
+    th { background: #faf8f5; color: var(--accent-dark); }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+    .badge-in { background: #ecfdf3; color: var(--ok); }
+    .badge-out { background: #fef2f2; color: var(--danger); }
+    .badge-warn { background: #fff7ed; color: var(--warn); border: 1px solid #fed7aa; }
+    .person-chips, .sub-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .person-chip, .sub-tab { min-height: 36px; padding: 6px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-dark); border: 1px solid var(--border); font-weight: 700; }
+    .person-chip.active, .sub-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    nav.bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 600; background: #23201d; display: grid; grid-template-columns: repeat(8, 1fr); gap: 2px; padding: 6px 3px calc(6px + env(safe-area-inset-bottom)); box-shadow: 0 -3px 12px rgba(0,0,0,0.2); }
+    .nav-btn { min-height: 52px; padding: 4px 1px; border-radius: 8px; background: transparent; color: #e9e4dc; font-size: 0.68rem; line-height: 1.2; }
+    .nav-btn.active { background: var(--accent); color: #fff; }
+    .hidden { display: none; }
+    .toast { position: fixed; bottom: 84px; left: 12px; right: 12px; background: #23201d; color: #fff; padding: 11px 14px; border-radius: 10px; z-index: 9999; display: none; text-align: center; font-size: 0.9rem; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.58); display: none; align-items: center; justify-content: center; padding: 10px; z-index: 9000; }
+    .modal { background: #fff; border-radius: 14px; max-width: 720px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 16px; }
+    .invoice-header { display: flex; justify-content: space-between; gap: 8px; border-bottom: 2px solid var(--accent); padding-bottom: 10px; margin-bottom: 12px; }
+    .print-sheet { break-inside: avoid; page-break-inside: avoid; }
+    .print-sheet table { min-width: 0; width: 100%; font-size: 0.85rem; }
+
+    @page { size: A4 portrait; margin: 10mm; }
+    @media print {
+      header.mobile-top, main, nav.bottom-nav, .no-print, .toast { display: none !important; }
+      html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; height: auto !important; overflow: visible !important; }
+      .modal-backdrop { display: block !important; position: static !important; inset: auto !important; background: #fff !important; padding: 0 !important; margin: 0 !important; }
+      .modal { display: block !important; max-width: 100% !important; width: 100% !important; max-height: none !important; overflow: visible !important; padding: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+      .print-sheet { page-break-after: avoid; break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="mobile-top">
+    <div>
+      <h1 id="pageTitle">حركة الصندوق</h1>
+      <div class="sub">منشرة مسكنة الحديثة • 0988130163</div>
+    </div>
+    <div class="top-actions no-print">
+      <button class="btn-soft btn-sm" onclick="exportBackup()">تصدير</button>
+      <button class="btn-soft btn-sm" onclick="document.getElementById('importFile').click()">استيراد</button>
+      <input type="file" id="importFile" accept=".json,application/json" class="hidden" onchange="importBackup(event)" />
+      <button class="btn-danger btn-sm" onclick="resetState()">ضبط</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="kpis">
+      <div class="kpi"><div class="label">الصندوق (USD)</div><div class="val" id="kpiUsd">$0.00</div></div>
+      <div class="kpi"><div class="label">الصندوق (SYP)</div><div class="val" id="kpiSyp">0 ل.س</div></div>
+      <div class="kpi"><div class="label">المستودع (م²)</div><div class="val" id="kpiArea">0.00 م²</div></div>
+      <div class="kpi"><div class="label">الوقافات</div><div class="val" id="kpiSupports">0 قطعة</div></div>
+    </div>
+
+    <!-- الصندوق -->
+    <section id="tab-cash" class="tab-panel">
+      <div class="card">
+        <h3>تسجيل حركة صندوق (مرتبطة تلقائياً بالأشخاص والموردين والنحاتين)</h3>
+        <div class="grid">
+          <label>النوع <select id="cashType"><option value="in">قبض</option><option value="out">صرف</option></select></label>
+          <label>العملة <select id="cashCurrency"><option value="USD">USD</option><option value="SYP">SYP</option></select></label>
+          <label>المبلغ <input type="number" id="cashAmount" step="0.01" min="0" inputmode="decimal" /></label>
+          <label>الطرف / الشخص / المورد / النحات <input type="text" id="cashParty" list="partiesList" /></label>
+          <label>البيان <input type="text" id="cashNote" /></label>
+          <label>التاريخ <input type="date" id="cashDate" /></label>
+        </div>
+        <datalist id="partiesList"></datalist>
+        <div class="actions"><button class="btn-primary" onclick="addCash()">حفظ الحركة</button></div>
+      </div>
+      <div class="card">
+        <h3>سجل الصندوق</h3>
+        <div class="table-wrap"><table><thead><tr><th>التاريخ</th><th>النوع</th><th>الطرف</th><th>البيان</th><th>المبلغ</th><th>حذف</th></tr></thead><tbody id="cashBody"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- الأشخاص والنحاتين -->
+    <section id="tab-persons" class="tab-panel hidden">
+      <div class="sub-tabs">
+        <button class="sub-tab active" id="subtab-general" onclick="switchPersonSubtab('general')">سحب وإيداع أشخاص</button>
+        <button class="sub-tab" id="subtab-carvers" onclick="switchPersonSubtab('carvers')">النحاتون</button>
+      </div>
+
+      <div id="person-sub-general">
+        <div class="card">
+          <h3>إضافة شخص</h3>
+          <div class="grid">
+            <label>الاسم <input type="text" id="personName" placeholder="اكتب الاسم" /></label>
+            <label>الصفة <input type="text" id="personRole" placeholder="اختياري" /></label>
+          </div>
+          <div class="actions"><button class="btn-primary" onclick="addPerson()">إضافة</button></div>
+        </div>
+        <div class="card">
+          <h3>سحب وإيداع شخص</h3>
+          <div class="person-chips" id="personChips"></div>
+          <div class="grid">
+            <label>الشخص <select id="activePersonId" onchange="selectPerson(this.value)"></select></label>
+            <label>العملية <select id="personTxType"><option value="withdraw">سحب</option><option value="deposit">إيداع</option></select></label>
+            <label>العملة <select id="personTxCur"><option value="USD">USD</option><option value="SYP">SYP</option></select></label>
+            <label>المبلغ <input type="number" id="personTxAmt" step="0.01" min="0" inputmode="decimal" /></label>
+            <label>البيان <input type="text" id="personTxNote" /></label>
+            <label>التاريخ <input type="date" id="personTxDate" /></label>
+          </div>
+          <div class="actions">
+            <button class="btn-primary" onclick="addPersonTx()">تسجيل وترحيل للصندوق</button>
+            <button class="btn-soft" onclick="openPersonStatement(document.getElementById('activePersonId').value)">كشف حساب مستقل / PDF</button>
+          </div>
+          <div id="activePersonSummary" style="margin-top:10px;font-weight:700;color:var(--accent-dark)"></div>
+          <div class="table-wrap" style="margin-top:10px"><table><thead><tr><th>التاريخ</th><th>النوع</th><th>البيان</th><th>المصدر</th><th>المبلغ</th><th>حذف</th></tr></thead><tbody id="personTxBody"></tbody></table></div>
+        </div>
+        <div class="card">
+          <h3>ملخص الأشخاص</h3>
+          <div class="table-wrap"><table><thead><tr><th>الاسم</th><th>إيداع USD</th><th>سحب USD</th><th>صافي USD</th><th>صافي SYP</th><th>كشف</th></tr></thead><tbody id="personsSummaryBody"></tbody></table></div>
+        </div>
+      </div>
+
+      <div id="person-sub-carvers" class="hidden">
+        <div class="card">
+          <h3>إضافة نحات</h3>
+          <div class="grid">
+            <label>اسم النحات <input type="text" id="carverName" placeholder="اسم النحات" /></label>
+            <label>ملاحظة / تخصص <input type="text" id="carverNote" placeholder="مثال: نقش حجر / شلالات" /></label>
+          </div>
+          <div class="actions"><button class="btn-primary" onclick="addCarver()">إضافة نحات</button></div>
+        </div>
+        <div class="card">
+          <h3>فواتير ودفعات النحات</h3>
+          <div class="person-chips" id="carverChips"></div>
+          <div class="grid">
+            <label>اختر النحات <select id="activeCarverId" onchange="selectCarver(this.value)"></select></label>
+            <label>نوع القيد <select id="carverEntryType"><option value="work">فاتورة عمل (ما جنى من الفاتورة)</option><option value="payment">دفعة مستلمة (ما أخذ من مال)</option></select></label>
+            <label>رقم الفاتورة / البيان <input type="text" id="carverRef" placeholder="مثال: INV-0001 أو نقش واجهة" /></label>
+            <label>العملة <select id="carverCur"><option value="USD">USD</option><option value="SYP">SYP</option></select></label>
+            <label>المبلغ <input type="number" id="carverAmt" step="0.01" min="0" inputmode="decimal" /></label>
+            <label>التاريخ <input type="date" id="carverDate" /></label>
+          </div>
+          <label class="inline-check" style="margin-top:8px"><input type="checkbox" id="carverSyncCash" checked /> ترحيل الدفعة تلقائياً كصرف من الصندوق</label>
+          <div class="actions">
+            <button class="btn-primary" onclick="addCarverEntry()">حفظ القيد للنحات</button>
+            <button class="btn-soft" onclick="openCarverStatement(document.getElementById('activeCarverId').value)">كشف حساب النحات / PDF</button>
+          </div>
+          <div id="activeCarverSummary" style="margin-top:10px;font-weight:700;color:var(--accent-dark)"></div>
+          <div class="table-wrap" style="margin-top:10px"><table><thead><tr><th>التاريخ</th><th>النوع</th><th>الفاتورة / البيان</th><th>المصدر</th><th>المبلغ</th><th>حذف</th></tr></thead><tbody id="carverEntriesBody"></tbody></table></div>
+        </div>
+        <div class="card">
+          <h3>ملخص النحاتين</h3>
+          <div class="table-wrap"><table><thead><tr><th>النحات</th><th>جنى USD</th><th>أخذ USD</th><th>متبقي USD</th><th>متبقي SYP</th><th>كشف</th></tr></thead><tbody id="carversSummaryBody"></tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- مناشر مسكنة -->
+    <section id="tab-mills" class="tab-panel hidden">
+      <div class="card">
+        <h3>إضافة منشرة (مناشر مسكنة)</h3>
+        <div class="grid">
+          <label>اسم المنشرة <input type="text" id="millName" placeholder="مثال: منشرة أبو جمال" /></label>
+          <label>ملاحظة / موقع <input type="text" id="millNote" placeholder="اختياري" /></label>
+        </div>
+        <div class="actions"><button class="btn-primary" onclick="addMill()">+ إضافة منشرة</button></div>
+      </div>
+
+      <div class="card">
+        <h3>حركة بضاعة ووقافات وحساب مع منشرة</h3>
+        <div class="person-chips" id="millChips"></div>
+        <div class="grid">
+          <label>اختر المنشرة <select id="activeMillId" onchange="selectMill(this.value)"></select></label>
+          <label>نوع الحركة <select id="millTxDir" onchange="updateMillPreview()"><option value="in">أخذنا منهم (يُضاف للمستودع)</option><option value="out">أخذوا منا (يُخصم من المستودع)</option></select></label>
+          <label>نوع الحجر <input type="text" id="millStone" list="invNamesList" placeholder="مثال: حجر أصفر (أو اتركه للوقافات)" /></label>
+          <label>السماكة (سم) <input type="number" id="millThick" step="0.5" value="5" inputmode="decimal" /></label>
+          <label>المساحة (م²) <input type="number" id="millArea" step="0.01" min="0" value="0" inputmode="decimal" oninput="updateMillPreview()" /></label>
+          <label>سعر م² <input type="number" id="millPriceSqm" step="0.01" min="0" value="0" inputmode="decimal" oninput="updateMillPreview()" /></label>
+          <label>وقافات المجلى <select id="millSupDir"><option value="none">بدون وقافات</option><option value="in">أخذنا وقافات (يُضاف للمستودع)</option><option value="out">أعطينا وقافات (يُخصم من المستودع)</option></select></label>
+          <label>عدد الوقافات <input type="number" id="millSupQty" min="0" step="1" value="0" inputmode="numeric" /></label>
+          <label>العملة <select id="millCur" onchange="updateMillPreview()"><option value="USD">USD</option><option value="SYP">SYP</option></select></label>
+          <label>المدفوع / المقبوض نقداً <input type="number" id="millPaid" step="0.01" min="0" value="0" inputmode="decimal" /></label>
+          <label>التاريخ <input type="date" id="millDate" /></label>
+        </div>
+        <datalist id="invNamesList"></datalist>
+        <div id="millPreview" style="margin-top:8px;font-weight:700;color:var(--accent-dark)">إجمالي الحركة: $0.00</div>
+        <div class="actions">
+          <button class="btn-primary" onclick="addMillTx()">حفظ وترحيل للمستودع والصندوق</button>
+          <button class="btn-soft" onclick="openMillStatement(document.getElementById('activeMillId').value)">كشف حساب المنشرة / PDF</button>
+        </div>
+        <div id="activeMillSummary" style="margin-top:10px;font-weight:700;color:var(--accent-dark)"></div>
+        <div class="table-wrap" style="margin-top:10px"><table><thead><tr><th>التاريخ</th><th>الاتجاه</th><th>الصنف</th><th>م²</th><th>وقافات</th><th>الإجمالي</th><th>نقد</th><th>حذف</th></tr></thead><tbody id="millTxBody"></tbody></table></div>
+      </div>
+
+      <div class="card">
+        <h3>ملخص مناشر مسكنة</h3>
+        <div class="table-wrap"><table><thead><tr><th>المنشرة</th><th>لنا/عليهم USD</th><th>لنا/عليهم SYP</th><th>كشف</th></tr></thead><tbody id="millsSummaryBody"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- الشراء -->
+    <section id="tab-purchases" class="tab-panel hidden">
+      <div class="card">
+        <h3>شراء حجر / غرانيت</h3>
+        <div class="grid">
+          <label>المورد <input type="text" id="purSupplier" list="partiesList" /></label>
+          <label>نوع الحجر <input type="text" id="purStone" /></label>
+          <label>السماكة (سم) <input type="number" id="purThick" step="0.5" value="5" inputmode="decimal" /></label>
+          <label>المساحة (م²) <input type="number" id="purArea" step="0.01" min="0" inputmode="decimal" oninput="updatePurchasePreview()" /></label>
+          <label>سعر م² <input type="number" id="purPriceSqm" step="0.01" min="0" inputmode="decimal" oninput="updatePurchasePreview()" /></label>
+          <label>العملة <select id="purCur" onchange="updatePurchasePreview()"><option value="USD">USD</option><option value="SYP">SYP</option></select></label>
+          <label>المدفوع <input type="number" id="purPaid" step="0.01" min="0" value="0" inputmode="decimal" /></label>
+          <label>التاريخ <input type="date" id="purDate" /></label>
+        </div>
+        <div id="purPreview" style="margin-top:8px;font-weight:700;color:var(--accent-dark)">إجمالي الفاتورة المحسوب: $0.00</div>
+        <div class="actions"><button class="btn-primary" onclick="addPurchase()">حفظ فاتورة الشراء</button></div>
+      </div>
+      <div class="card">
+        <h3>شراء وقافات المجلى</h3>
+        <div class="grid">
+          <label>المورد <input type="text" id="supSupportName" list="partiesList" /></label>
+          <label>العدد <input type="number" id="supSupportQty" min="1" step="1" inputmode="numeric" oninput="updateSupportPreview()" /></label>
+          <label>سعر الواحدة <input type="number" id="supSupportPrice" min="0" step="0.01" inputmode="decimal" oninput="updateSupportPreview()" /></label>
+          <label>العملة <select id="supSupportCur" onchange="updateSupportPreview()"><option value="USD">USD</option><option value="SYP">SYP</option></select></label>
+          <label>المدفوع <input type="number" id="supSupportPaid" min="0" step="0.01" value="0" inputmode="decimal" /></label>
+          <label>التاريخ <input type="date" id="supSupportDate" /></label>
+        </div>
+        <div id="supSupportPreview" style="margin-top:8px;font-weight:700;color:var(--accent-dark)">إجمالي الوقافات المحسوب: $0.00</div>
+        <div class="actions"><button class="btn-soft" onclick="addSupportPurchase()">حفظ شراء الوقافات</button></div>
+      </div>
+      <div class="card">
+        <h3>سجل الشراء</h3>
+        <div class="table-wrap"><table><thead><tr><th>التاريخ</th><th>المورد</th><th>الصنف</th><th>الكمية</th><th>الإجمالي</th><th>طباعة</th></tr></thead><tbody id="purBody"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- الموردون -->
+    <section id="tab-suppliers" class="tab-panel hidden">
+      <div class="card">
+        <h3>حسابات الموردين</h3>
+        <div class="table-wrap"><table><thead><tr><th>المورد</th><th>مشتريات USD</th><th>متبقي USD</th><th>مشتريات SYP</th><th>متبقي SYP</th><th>كشف</th></tr></thead><tbody id="supBody"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- المستودع -->
+    <section id="tab-inventory" class="tab-panel hidden">
+      <div class="card">
+        <h3>إضافة نوع للمستودع وسعر جملته</h3>
+        <div class="grid">
+          <label>النوع <input type="text" id="invName" /></label>
+          <label>السماكة (سم) <input type="number" id="invThick" step="0.5" value="2" inputmode="decimal" /></label>
+          <label>الرصيد (م²) <input type="number" id="invArea" step="0.01" min="0" value="0" inputmode="decimal" /></label>
+          <label>سعر الجملة/م² <input type="number" id="invWholesale" step="0.01" min="0" value="0" inputmode="decimal" /></label>
+          <label>العملة <select id="invCur"><option value="USD">USD</option><option value="SYP">SYP</option></select></label>
+          <label>حد التنبيه (م²) <input type="number" id="invMin" step="0.5" min="0" value="10" inputmode="decimal" /></label>
+        </div>
+        <div class="actions"><button class="btn-primary" onclick="addInventoryType()">إضافة / دمج</button></div>
+      </div>
+      <div class="card">
+        <h3>أصناف المستودع</h3>
+        <div class="table-wrap"><table><thead><tr><th>النوع</th><th>السماكة</th><th>الرصيد</th><th>الجملة</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="invBody"></tbody></table></div>
+      </div>
+      <div class="card">
+        <h3>سجل عمليات الهدر</h3>
+        <div class="table-wrap"><table><thead><tr><th>التاريخ</th><th>الصنف</th><th>الهدر (م²)</th><th>السبب</th><th>حذف</th></tr></thead><tbody id="wasteBody"></tbody></table></div>
+      </div>
+      <div class="card">
+        <h3>وقافات المجلى</h3>
+        <div class="grid">
+          <label>الرصيد الحالي (قطعة) <input type="number" id="supportStockInput" min="0" step="1" inputmode="numeric" /></label>
+        </div>
+        <div class="actions"><button class="btn-soft" onclick="updateSupportStock()">تحديث</button></div>
+      </div>
+    </section>
+
+    <!-- البيع -->
+    <section id="tab-sales" class="tab-panel hidden">
+      <div class="card">
+        <h3>فاتورة حجر</h3>
+        <div class="grid">
+          <label>الزبون <input type="text" id="saleCustomer" /></label>
+          <label>العملة <select id="saleCur" onchange="updateDraftTotals()"><option value="USD">USD</option><option value="SYP">SYP</option></select></label>
+          <label>سعر م² الموحد <input type="number" id="salePriceSqm" step="0.01" min="0" value="0" inputmode="decimal" oninput="updateDraftTotals()" /></label>
+          <label>المصانعة <select id="saleProcId" onchange="updateDraftTotals()"></select></label>
+          <label>الخصم <input type="number" id="saleDiscount" step="0.01" min="0" value="0" inputmode="decimal" oninput="updateDraftTotals()" /></label>
+          <label>المقبوض <input type="number" id="salePaid" step="0.01" min="0" value="0" inputmode="decimal" /></label>
+          <label>التاريخ <input type="date" id="saleDate" /></label>
+        </div>
+        <div class="table-wrap" style="margin-top:10px"><table><thead><tr><th>الصنف</th><th>طول</th><th>عرض</th><th>عدد</th><th>م²</th><th>قيمة</th><th>حذف</th></tr></thead><tbody id="draftBody"></tbody></table></div>
+        <div class="actions"><button class="btn-soft" onclick="addDraftRow()">+ بند</button><button class="btn-primary" onclick="saveSale()">حفظ الفاتورة</button></div>
+        <div id="draftSummary" style="margin-top:10px;font-weight:700;color:var(--accent-dark)"></div>
+      </div>
+      <div class="card">
+        <h3>سجل المبيعات</h3>
+        <div class="table-wrap"><table><thead><tr><th>الرقم</th><th>الزبون</th><th>الخصم</th><th>الإجمالي</th><th>طباعة</th></tr></thead><tbody id="salesBody"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- المجلى -->
+    <section id="tab-sink" class="tab-panel hidden">
+      <div class="card">
+        <h3>فاتورة مجلى</h3>
+        <div class="grid">
+          <label>الزبون <input type="text" id="sinkCustomer" /></label>
+          <label>التاريخ <input type="date" id="sinkDate" /></label>
+          <label>الغرانيت <select id="sinkGraniteId" onchange="calcSink()"></select></label>
+          <label>المستودع (إلزامي) <select id="sinkInvId" onchange="calcSink()"></select></label>
+          <label>الشكل <select id="sinkShape" onchange="calcSink()"><option value="L">حرف L</option><option value="straight">مستقيم</option></select></label>
+          <label>الضلع 1 (سم) <input type="number" id="sinkLenA" step="1" value="320" inputmode="numeric" oninput="calcSink()" /></label>
+          <label>الضلع 2 (سم) <input type="number" id="sinkLenB" step="1" value="250" inputmode="numeric" oninput="calcSink()" /></label>
+          <label>مصانعة الطاولة <select id="sinkTableProcId" onchange="calcSink()"></select></label>
+          <label>إنقاص المصانعة <select id="sinkTableCut" onchange="calcSink()"><option value="120">120 سم</option><option value="65">65 سم</option><option value="0">بدون</option></select></label>
+        </div>
+        <div class="sub-block">
+          <div class="grid">
+            <label class="inline-check"><input type="checkbox" id="hasSkirting" checked onchange="calcSink()" /> نعلة</label>
+            <label>سماكة النعلة <select id="skirtingType" onchange="calcSink()"><option value="10">10 سم</option><option value="6">6 سم</option></select></label>
+            <label>أطراف ملاصقة <select id="skirtingWalls" onchange="calcSink()"><option value="0">0</option><option value="1">1 (65 سم)</option><option value="2">2 (130 سم)</option></select></label>
+            <label>مصانعة النعلة <input type="number" id="skirtingProcPrice" step="0.1" value="2" inputmode="decimal" oninput="calcSink()" /></label>
+            <label class="inline-check"><input type="checkbox" id="hasLip" checked onchange="calcSink()" /> طبة</label>
+            <label>مصانعة الطبة <input type="number" id="lipProcPrice" step="0.1" value="2" inputmode="decimal" oninput="calcSink()" /></label>
+            <label class="inline-check"><input type="checkbox" id="hasMirror" checked onchange="calcSink()" /> مرايا</label>
+            <label class="inline-check"><input type="checkbox" id="hasSupports" checked onchange="calcSink()" /> وقافات</label>
+            <label>سعر الوقافة <input type="number" id="supportPrice" step="0.1" value="7" inputmode="decimal" oninput="calcSink()" /></label>
+            <label class="inline-check"><input type="checkbox" id="hasLegs" onchange="calcSink()" /> قائم</label>
+            <label>عدد القوائم <input type="number" id="legsCount" min="1" value="1" inputmode="numeric" oninput="calcSink()" /></label>
+            <label>مصانعة القائم <input type="number" id="legProcPrice" step="0.1" value="3" inputmode="decimal" oninput="calcSink()" /></label>
+            <label class="inline-check"><input type="checkbox" id="hasCutout" checked onchange="calcSink()" /> فتحة جرن</label>
+            <label>سعر الفتحة <input type="number" id="cutoutPrice" step="0.1" value="10" inputmode="decimal" oninput="calcSink()" /></label>
+            <label class="inline-check"><input type="checkbox" id="hasSinkBowl" onchange="calcSink()" /> جرن</label>
+            <label>سعر الجرن <input type="number" id="sinkBowlPrice" step="0.1" value="0" inputmode="decimal" oninput="calcSink()" /></label>
+            <label>خصم نهائي <input type="number" id="sinkDiscount" step="0.1" min="0" value="0" inputmode="decimal" oninput="calcSink()" /></label>
+            <label>المقبوض <input type="number" id="sinkPaid" step="0.1" min="0" value="0" inputmode="decimal" /></label>
+          </div>
+        </div>
+        <div class="card" style="margin-top:10px;background:#faf8f5"><div id="sinkBreakdown"></div></div>
+        <div class="actions"><button class="btn-primary" onclick="saveSinkInvoice()">حفظ وطباعة المجلى</button></div>
+      </div>
+      <div class="card">
+        <h3>سجل المجالي</h3>
+        <div class="table-wrap"><table><thead><tr><th>الرقم</th><th>الزبون</th><th>م²</th><th>الخصم</th><th>الصافي</th><th>طباعة</th></tr></thead><tbody id="sinkBody"></tbody></table></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav no-print">
+    <button class="nav-btn active" data-tab="cash">الصندوق</button>
+    <button class="nav-btn" data-tab="persons">أشخاص</button>
+    <button class="nav-btn" data-tab="mills">مناشر</button>
+    <button class="nav-btn" data-tab="purchases">شراء</button>
+    <button class="nav-btn" data-tab="suppliers">موردون</button>
+    <button class="nav-btn" data-tab="inventory">مستودع</button>
+    <button class="nav-btn" data-tab="sales">حجر</button>
+    <button class="nav-btn" data-tab="sink">مجلى</button>
+  </nav>
+
+  <div class="modal-backdrop" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal" id="modalContent"></div></div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const KEY = 'masakenah_erp_persons_v5';
+    const LEGACY_KEYS = ['masakenah_erp_persons_v4', 'masakenah_erp_persons_v3', 'masakenah_erp_persons_v2'];
+    const COMPANY = { name: 'منشرة مسكنة الحديثة', phone: '0988130163' };
+
+    const initState = () => ({
+      cash: [], suppliers: [], persons: [], carvers: [], mills: [],
+      purchases: [], inventory: [], wasteLog: [],
+      supportsStock: 0,
+      processing: [{ id: 'p-1', name: 'شطف عادي', price: 2, currency: 'USD' }],
+      tableProcessing: [{ id: 'tp-1', name: 'برمة طاولة', price: 4 }],
+      granites: [{ id: 'g-1', name: 'غرانيت أسود', price: 45 }],
+      sales: [], sinks: []
+    });
+
+    let state = loadState(), draftRows = [], lastSinkCalc = null, safetySnapshot = null;
+    let selectedPersonId = state.persons[0]?.id || '';
+    let selectedCarverId = state.carvers[0]?.id || '';
+    let selectedMillId = state.mills[0]?.id || '';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(KEY) || LEGACY_KEYS.map(k => localStorage.getItem(k)).find(Boolean);
+        if (!raw) return initState();
+        const parsed = Object.assign(initState(), JSON.parse(raw));
+        if (parsed.inventory.length === 1 && parsed.inventory[0].id === 'inv-1' && Number(parsed.inventory[0].area) === 150 && !parsed.purchases.length && !parsed.sales.length && !parsed.sinks.length && !parsed.wasteLog.length) {
+          parsed.inventory = [];
+        }
+        return parsed;
+      } catch { return initState(); }
+    }
+    function saveState() { localStorage.setItem(KEY, JSON.stringify(state)); }
+    function norm(s) { return (s || '').trim().replace(/\s+/g, ' '); }
+    function fmt(n, cur = 'USD') { const v = Number(n || 0); return cur === 'SYP' ? v.toLocaleString('ar-SY', { maximumFractionDigits: 0 }) + ' ل.س' : '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+    function toast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.style.display = 'block'; clearTimeout(window._t); window._t = setTimeout(() => el.style.display = 'none', 3400); }
+
+    function computeChecksum(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16); }
+    function exportBackup() { const payloadStr = JSON.stringify(state); const bundle = { schema: 'masakenah_erp_backup', version: 5, exportedAt: new Date().toISOString(), company: COMPANY, checksum: computeChecksum(payloadStr), data: state }; const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `masakenah-backup-${new Date().toISOString().slice(0,10)}.json`; a.click(); toast('تم تصدير النسخة الاحتياطية المحمية'); }
+    function mergeById(targetArr, incomingArr) { const map = new Map((targetArr || []).map(x => [x.id, x])); (incomingArr || []).forEach(item => { if (item && item.id && !map.has(item.id)) map.set(item.id, item); }); return Array.from(map.values()); }
+    function applyImportedData(incoming, mode) { safetySnapshot = JSON.parse(JSON.stringify(state)); if (mode === 'replace') { state = Object.assign(initState(), incoming); } else { const base = Object.assign(initState(), state); ['cash','suppliers','persons','carvers','mills','purchases','inventory','wasteLog','processing','tableProcessing','granites','sales','sinks'].forEach(k => { base[k] = mergeById(base[k], incoming[k]); }); base.supportsStock = Math.max(Number(base.supportsStock || 0), Number(incoming.supportsStock || 0)); state = base; } saveState(); closeModal(); renderAll(); toast(mode === 'replace' ? 'تم استبدال البيانات بنجاح' : 'تم دمج النسخة دون فقدان بيانات'); }
+    function importBackup(e) { const f = e.target.files[0]; e.target.value = ''; if (!f) return; const r = new FileReader(); r.onload = () => { try { const parsed = JSON.parse(r.result); const incoming = parsed?.schema === 'masakenah_erp_backup' ? parsed.data : parsed; if (!incoming || typeof incoming !== 'object') return toast('ملف نسخة احتياطية غير صالح'); if (parsed?.checksum && computeChecksum(JSON.stringify(incoming)) !== parsed.checksum) return toast('تحذير: فشل التحقق من سلامة الملف'); const counts = `أشخاص: ${(incoming.persons||[]).length} • نحاتون: ${(incoming.carvers||[]).length} • مناشر: ${(incoming.mills||[]).length} • مستودع: ${(incoming.inventory||[]).length} • فواتير: ${(incoming.sales||[]).length + (incoming.sinks||[]).length}`; openStrictModal('import-confirm', `<div class="invoice-header"><div><h3 style="margin:0">استيراد نسخة احتياطية</h3><div style="font-size:0.85rem;color:var(--muted)">${counts}</div></div></div><p style="margin:0 0 12px">اختر طريقة الاستيراد لضمان عدم ضياع أي معلومة:</p><div class="actions"><button class="btn-primary" onclick='applyImportedData(${JSON.stringify(incoming)},"merge")'>دمج آمن (الأفضل)</button><button class="btn-danger" onclick='applyImportedData(${JSON.stringify(incoming)},"replace")'>استبدال كامل</button><button class="btn-soft" onclick="closeModal()">إلغاء</button></div>`); } catch { toast('تعذر قراءة ملف النسخة الاحتياطية'); } }; r.readAsText(f); }
+
+    function openStrictModal(token, html) { const box = document.getElementById('modalContent'); box.dataset.token = token; box.innerHTML = `<div class="print-sheet">${html}</div>`; document.getElementById('modal').style.display = 'flex'; }
+    function closeModal() { document.getElementById('modal').style.display = 'none'; document.getElementById('modalContent').innerHTML = ''; }
+
+    document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active');
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + btn.dataset.tab).classList.remove('hidden');
+      document.getElementById('pageTitle').textContent = btn.textContent;
+      renderAll();
+    }));
+
+    function switchPersonSubtab(sub) { document.getElementById('subtab-general').classList.toggle('active', sub === 'general'); document.getElementById('subtab-carvers').classList.toggle('active', sub === 'carvers'); document.getElementById('person-sub-general').classList.toggle('hidden', sub !== 'general'); document.getElementById('person-sub-carvers').classList.toggle('hidden', sub !== 'carvers'); }
+    function findPersonByName(name) { const c = norm(name).toLowerCase(); return c ? state.persons.find(p => norm(p.name).toLowerCase() === c) || null : null; }
+    function findCarverByName(name) { const c = norm(name).toLowerCase(); return c ? state.carvers.find(x => norm(x.name).toLowerCase() === c) || null : null; }
+    function findMillByName(name) { const c = norm(name).toLowerCase(); return c ? state.mills.find(m => norm(m.name).toLowerCase() === c) || null : null; }
+
+    function addPerson() { const name = norm(document.getElementById('personName').value), role = norm(document.getElementById('personRole').value) || '-'; if (!name) return toast('أدخل الاسم'); if (findPersonByName(name)) return toast('الاسم موجود'); const p = { id: 'per-' + Date.now(), name, role, transactions: [] }; state.persons.push(p); selectedPersonId = p.id; document.getElementById('personName').value = ''; document.getElementById('personRole').value = ''; saveState(); renderAll(); }
+    function selectPerson(id) { selectedPersonId = id; renderPersonsSection(); }
+    function addPersonTx() { const p = state.persons.find(x => x.id === document.getElementById('activePersonId').value); if (!p) return toast('أضف شخصاً أولاً'); const type = document.getElementById('personTxType').value, currency = document.getElementById('personTxCur').value, amount = Number(document.getElementById('personTxAmt').value || 0), note = norm(document.getElementById('personTxNote').value), date = document.getElementById('personTxDate').value || new Date().toISOString().slice(0,10); if (amount <= 0) return toast('أدخل مبلغاً'); const cashId = 'c-' + Date.now(); p.transactions.unshift({ id: 'ptx-' + Date.now(), personId: p.id, cashId, type, currency, amount, note, date, source: 'يدوي' }); state.cash.unshift({ id: cashId, type: type === 'withdraw' ? 'out' : 'in', currency, amount, party: p.name, partyId: p.id, note: note || p.name, date }); document.getElementById('personTxAmt').value = ''; document.getElementById('personTxNote').value = ''; saveState(); toast('تم التسجيل'); renderAll(); }
+    function delPersonTx(pid, tid) { const p = state.persons.find(x => x.id === pid); if (!p) return; const tx = p.transactions.find(t => t.id === tid); p.transactions = p.transactions.filter(t => t.id !== tid); if (tx?.cashId) state.cash = state.cash.filter(c => c.id !== tx.cashId); saveState(); renderAll(); }
+
+    function addCarver() { const name = norm(document.getElementById('carverName').value), note = norm(document.getElementById('carverNote').value) || '-'; if (!name) return toast('أدخل اسم النحات'); if (findCarverByName(name)) return toast('النحات موجود'); const c = { id: 'car-' + Date.now(), name, note, entries: [] }; state.carvers.push(c); selectedCarverId = c.id; document.getElementById('carverName').value = ''; document.getElementById('carverNote').value = ''; saveState(); toast('تمت إضافة النحات'); renderAll(); }
+    function selectCarver(id) { selectedCarverId = id; renderCarversSection(); }
+    function addCarverEntry() { const c = state.carvers.find(x => x.id === document.getElementById('activeCarverId').value); if (!c) return toast('أضف نحاتاً أولاً'); const type = document.getElementById('carverEntryType').value, ref = norm(document.getElementById('carverRef').value) || (type === 'work' ? 'فاتورة عمل' : 'دفعة نقدية'), currency = document.getElementById('carverCur').value, amount = Number(document.getElementById('carverAmt').value || 0), date = document.getElementById('carverDate').value || new Date().toISOString().slice(0,10), syncCash = document.getElementById('carverSyncCash').checked; if (amount <= 0) return toast('أدخل مبلغاً'); let cashId = ''; if (type === 'payment' && syncCash) { cashId = 'c-' + Date.now(); state.cash.unshift({ id: cashId, type: 'out', currency, amount, party: c.name, carverId: c.id, note: 'دفعة نحات: ' + ref, date }); } c.entries.unshift({ id: 'ce-' + Date.now(), carverId: c.id, cashId, type, ref, currency, amount, date, source: cashId ? 'مرتبط بالصندوق' : 'يدوي' }); document.getElementById('carverRef').value = ''; document.getElementById('carverAmt').value = ''; saveState(); toast('تم حفظ القيد'); renderAll(); }
+    function delCarverEntry(cid, eid) { const c = state.carvers.find(x => x.id === cid); if (!c) return; const e = c.entries.find(x => x.id === eid); c.entries = c.entries.filter(x => x.id !== eid); if (e?.cashId) state.cash = state.cash.filter(x => x.id !== e.cashId); saveState(); renderAll(); }
+
+    // مناشر مسكنة + وقافات المجلى (أخذنا / أعطينا)
+    function addMill() { const name = norm(document.getElementById('millName').value), note = norm(document.getElementById('millNote').value) || '-'; if (!name) return toast('أدخل اسم المنشرة'); if (findMillByName(name)) return toast('المنشرة موجودة'); const m = { id: 'mill-' + Date.now(), name, note, transactions: [] }; state.mills.push(m); selectedMillId = m.id; document.getElementById('millName').value = ''; document.getElementById('millNote').value = ''; saveState(); toast('تمت إضافة المنشرة'); renderAll(); }
+    function selectMill(id) { selectedMillId = id; renderMillsSection(); }
+    function updateMillPreview() { const a = Number(document.getElementById('millArea').value || 0), p = Number(document.getElementById('millPriceSqm').value || 0), c = document.getElementById('millCur').value; document.getElementById('millPreview').textContent = `إجمالي الحركة: ${fmt(a * p, c)}`; }
+
+    function addMillTx() {
+      const m = state.mills.find(x => x.id === document.getElementById('activeMillId').value);
+      if (!m) return toast('أضف منشرة أولاً');
+      const dir = document.getElementById('millTxDir').value;
+      const stone = norm(document.getElementById('millStone').value) || 'وقافات مجلى';
+      const thick = Number(document.getElementById('millThick').value || 0);
+      const area = Number(document.getElementById('millArea').value || 0);
+      const priceSqm = Number(document.getElementById('millPriceSqm').value || 0);
+      const supDir = document.getElementById('millSupDir').value;
+      const supQty = Math.max(0, Math.floor(Number(document.getElementById('millSupQty').value || 0)));
+      const cur = document.getElementById('millCur').value;
+      const paid = Number(document.getElementById('millPaid').value || 0);
+      const date = document.getElementById('millDate').value || new Date().toISOString().slice(0,10);
+
+      if (area <= 0 && (supDir === 'none' || supQty <= 0)) return toast('أدخل مساحة حجر أو عدد وقافات');
+
+      if (area > 0) {
+        if (dir === 'in') {
+          mergeInv(stone, thick, area, priceSqm, cur);
+        } else {
+          const inv = state.inventory.find(x => norm(x.name).toLowerCase() === stone.toLowerCase() && Number(x.thickness) === thick) || state.inventory.find(x => norm(x.name).toLowerCase() === stone.toLowerCase());
+          if (!inv || Number(inv.area) < area) return toast('الرصيد في المستودع غير كافٍ للخصم');
+          inv.area = Number((Number(inv.area) - area).toFixed(3));
+        }
+      }
+
+      if (supDir !== 'none' && supQty > 0) {
+        const currentSup = Number(state.supportsStock || 0);
+        if (supDir === 'in') {
+          state.supportsStock = currentSup + supQty;
+        } else {
+          if (currentSup < supQty) return toast('رصيد الوقافات في المستودع غير كافٍ');
+          state.supportsStock = currentSup - supQty;
+        }
+      }
+
+      const total = Number((area * priceSqm).toFixed(2));
+      let cashId = '';
+      if (paid > 0) {
+        cashId = 'c-' + Date.now();
+        state.cash.unshift({ id: cashId, type: dir === 'in' ? 'out' : 'in', currency: cur, amount: paid, party: m.name, millId: m.id, note: (dir === 'in' ? 'دفعة لمنشرة ' : 'مقبوض من منشرة ') + m.name, date });
+      }
+      m.transactions.unshift({ id: 'mtx-' + Date.now(), millId: m.id, cashId, dir, stone, thick, area, priceSqm, supDir: supQty > 0 ? supDir : 'none', supQty: supDir !== 'none' ? supQty : 0, total, paid, currency: cur, date });
+      document.getElementById('millStone').value = ''; document.getElementById('millArea').value = '0'; document.getElementById('millPriceSqm').value = '0'; document.getElementById('millSupDir').value = 'none'; document.getElementById('millSupQty').value = '0'; document.getElementById('millPaid').value = '0';
+      updateMillPreview(); saveState(); toast('تم الحفظ وتحديث المستودع'); renderAll();
+    }
+
+    function delMillTx(mid, tid) { const m = state.mills.find(x => x.id === mid); if (!m) return; const tx = m.transactions.find(t => t.id === tid); m.transactions = m.transactions.filter(t => t.id !== tid); if (tx?.cashId) state.cash = state.cash.filter(c => c.id !== tx.cashId); saveState(); renderAll(); }
+
+    function addCash() { const type = document.getElementById('cashType').value, currency = document.getElementById('cashCurrency').value, amount = Number(document.getElementById('cashAmount').value || 0), party = norm(document.getElementById('cashParty').value), note = norm(document.getElementById('cashNote').value), date = document.getElementById('cashDate').value || new Date().toISOString().slice(0,10); if (amount <= 0) return toast('أدخل مبلغاً'); const cashId = 'c-' + Date.now(), mp = findPersonByName(party), mc = findCarverByName(party), sup = state.suppliers.find(x => norm(x.name).toLowerCase() === party.toLowerCase()); state.cash.unshift({ id: cashId, type, currency, amount, party, partyId: mp?.id || '', carverId: mc?.id || '', supplierId: sup?.id || '', note, date }); const msgs = []; if (mp) { mp.transactions.unshift({ id: 'ptx-' + Date.now(), personId: mp.id, cashId, type: type === 'out' ? 'withdraw' : 'deposit', currency, amount, note, date, source: 'تلقائي من الصندوق' }); msgs.push(mp.name); } if (type === 'out' && mc) { mc.entries.unshift({ id: 'ce-' + Date.now(), carverId: mc.id, cashId, type: 'payment', ref: note || 'صرف من الصندوق', currency, amount, date, source: 'تلقائي من الصندوق' }); msgs.push('النحات ' + mc.name); } if (type === 'out' && sup) { sup.payments.push({ id: 'sp-' + Date.now(), cashId, amount, currency, date, note: note || 'دفعة' }); } document.getElementById('cashAmount').value = ''; document.getElementById('cashParty').value = ''; document.getElementById('cashNote').value = ''; saveState(); toast(msgs.length ? `رُحّلت تلقائياً إلى ${msgs.join(' و ')}` : 'تم الحفظ'); renderAll(); }
+    function delCash(id) { state.cash = state.cash.filter(x => x.id !== id); state.persons.forEach(p => { p.transactions = p.transactions.filter(t => t.cashId !== id); }); state.suppliers.forEach(s => { s.payments = s.payments.filter(pm => pm.cashId !== id); }); state.carvers.forEach(c => { c.entries = c.entries.filter(e => e.cashId !== id); }); state.mills.forEach(m => { m.transactions = m.transactions.filter(t => t.cashId !== id); }); saveState(); renderAll(); }
+
+    function openPersonStatement(pid) { const p = state.persons.find(x => x.id === pid); if (!p) return toast('اختر شخصاً'); const rows = p.transactions.filter(t => !t.personId || t.personId === p.id); const depUsd = rows.filter(t=>t.type==='deposit'&&t.currency==='USD').reduce((a,b)=>a+b.amount,0), witUsd = rows.filter(t=>t.type==='withdraw'&&t.currency==='USD').reduce((a,b)=>a+b.amount,0), depSyp = rows.filter(t=>t.type==='deposit'&&t.currency==='SYP').reduce((a,b)=>a+b.amount,0), witSyp = rows.filter(t=>t.type==='withdraw'&&t.currency==='SYP').reduce((a,b)=>a+b.amount,0); openStrictModal('person-' + p.id, `<div class="invoice-header"><div><h2 style="margin:0">${COMPANY.name}</h2><div>${COMPANY.phone}</div></div><div><strong>كشف حساب شخص</strong><br/>${p.name}</div></div><p>USD: ${fmt(depUsd-witUsd,'USD')} | SYP: ${fmt(depSyp-witSyp,'SYP')}</p><table><thead><tr><th>التاريخ</th><th>النوع</th><th>البيان</th><th>المبلغ</th></tr></thead><tbody>${rows.map(t=>`<tr><td>${t.date}</td><td>${t.type==='deposit'?'إيداع':'سحب'}</td><td>${t.note||'-'}</td><td>${fmt(t.amount,t.currency)}</td></tr>`).join('') || '<tr><td colspan="4">لا توجد حركات</td></tr>'}</tbody></table><div class="actions no-print"><button class="btn-primary" onclick="window.print()">طباعة صفحة واحدة / PDF</button><button class="btn-soft" onclick="closeModal()">إغلاق</button></div>`); }
+    function openCarverStatement(cid) { const c = state.carvers.find(x => x.id === cid); if (!c) return toast('اختر نحاتاً'); const rows = c.entries.filter(e => !e.carverId || e.carverId === c.id); const wUsd = rows.filter(e=>e.type==='work'&&e.currency==='USD').reduce((a,b)=>a+b.amount,0), pUsd = rows.filter(e=>e.type==='payment'&&e.currency==='USD').reduce((a,b)=>a+b.amount,0), wSyp = rows.filter(e=>e.type==='work'&&e.currency==='SYP').reduce((a,b)=>a+b.amount,0), pSyp = rows.filter(e=>e.type==='payment'&&e.currency==='SYP').reduce((a,b)=>a+b.amount,0); openStrictModal('carver-' + c.id, `<div class="invoice-header"><div><h2 style="margin:0">${COMPANY.name}</h2><div>${COMPANY.phone}</div></div><div><strong>كشف حساب نحات</strong><br/>${c.name}</div></div><p>جنى USD: ${fmt(wUsd,'USD')} | أخذ USD: ${fmt(pUsd,'USD')} | متبقي USD: <strong>${fmt(wUsd-pUsd,'USD')}</strong></p><p>جنى SYP: ${fmt(wSyp,'SYP')} | أخذ SYP: ${fmt(pSyp,'SYP')} | متبقي SYP: <strong>${fmt(wSyp-pSyp,'SYP')}</strong></p><table><thead><tr><th>التاريخ</th><th>النوع</th><th>الفاتورة / البيان</th><th>المبلغ</th></tr></thead><tbody>${rows.map(e=>`<tr><td>${e.date}</td><td>${e.type==='work'?'فاتورة عمل':'دفعة'}</td><td>${e.ref}</td><td>${fmt(e.amount,e.currency)}</td></tr>`).join('') || '<tr><td colspan="4">لا توجد قيود</td></tr>'}</tbody></table><div class="actions no-print"><button class="btn-primary" onclick="window.print()">طباعة صفحة واحدة / PDF</button><button class="btn-soft" onclick="closeModal()">إغلاق</button></div>`); }
+    function openMillStatement(mid) { const m = state.mills.find(x => x.id === mid); if (!m) return toast('اختر منشرة'); const rows = m.transactions.filter(t => !t.millId || t.millId === m.id); openStrictModal('mill-' + m.id, `<div class="invoice-header"><div><h2 style="margin:0">${COMPANY.name}</h2><div>${COMPANY.phone}</div></div><div><strong>كشف حساب منشرة</strong><br/>${m.name}</div></div><table><thead><tr><th>التاريخ</th><th>الاتجاه</th><th>الصنف</th><th>م²</th><th>وقافات</th><th>الإجمالي</th><th>نقد</th></tr></thead><tbody>${rows.map(t=>`<tr><td>${t.date}</td><td>${t.dir==='in'?'أخذنا منهم':'أخذوا منا'}</td><td>${t.stone}</td><td>${t.area}</td><td>${t.supDir==='in'?`أخذنا ${t.supQty}`:t.supDir==='out'?`أعطينا ${t.supQty}`:'-'}</td><td>${fmt(t.total,t.currency)}</td><td>${fmt(t.paid,t.currency)}</td></tr>`).join('') || '<tr><td colspan="7">لا توجد حركات</td></tr>'}</tbody></table><div class="actions no-print"><button class="btn-primary" onclick="window.print()">طباعة صفحة واحدة / PDF</button><button class="btn-soft" onclick="closeModal()">إغلاق</button></div>`); }
+    function openSupplierStatement(sid) { const s = state.suppliers.find(x => x.id === sid); if (!s) return; const purs = state.purchases.filter(p => p.supplierId === s.id || (!p.supplierId && norm(p.supplierName).toLowerCase() === norm(s.name).toLowerCase())); openStrictModal('sup-' + s.id, `<div class="invoice-header"><div><h2 style="margin:0">${COMPANY.name}</h2><div>${COMPANY.phone}</div></div><div><strong>كشف مورد</strong><br/>${s.name}</div></div><table><thead><tr><th>التاريخ</th><th>الصنف</th><th>الكمية</th><th>الإجمالي</th><th>المدفوع</th></tr></thead><tbody>${purs.map(p=>`<tr><td>${p.date}</td><td>${p.stoneName}</td><td>${p.qtyLabel}</td><td>${fmt(p.total,p.currency)}</td><td>${fmt(p.paid,p.currency)}</td></tr>`).join('') || '<tr><td colspan="5">لا توجد فواتير</td></tr>'}</tbody></table><div class="actions no-print"><button class="btn-primary" onclick="window.print()">طباعة صفحة واحدة / PDF</button><button class="btn-soft" onclick="closeModal()">إغلاق</button></div>`); }
+
+    function ensureSupplier(name) { const c = norm(name); if (!c) return null; let s = state.suppliers.find(x => norm(x.name).toLowerCase() === c.toLowerCase()); if (!s) { s = { id: 's-' + Date.now(), name: c, payments: [] }; state.suppliers.push(s); } return s; }
+    function mergeInv(name, thickness, addArea, wholesalePrice, cur, minArea) { const c = norm(name), th = Number(thickness || 0), ar = Number(addArea || 0); let item = state.inventory.find(x => norm(x.name).toLowerCase() === c.toLowerCase() && Number(x.thickness) === th); if (!item) { item = { id: 'inv-' + Date.now() + Math.random().toString(36).slice(2,5), name: c, thickness: th, area: 0, wholesalePrice: wholesalePrice || 0, minArea: Number(minArea ?? 10), currency: cur || 'USD' }; state.inventory.push(item); } item.area = Number((Number(item.area) + ar).toFixed(3)); if (wholesalePrice) item.wholesalePrice = wholesalePrice; return item; }
+    function addInventoryType() { const name = norm(document.getElementById('invName').value); if (!name) return toast('أدخل النوع'); mergeInv(name, document.getElementById('invThick').value, document.getElementById('invArea').value, document.getElementById('invWholesale').value, document.getElementById('invCur').value, document.getElementById('invMin').value); document.getElementById('invName').value = ''; document.getElementById('invArea').value = '0'; saveState(); toast('تمت الإضافة'); renderAll(); }
+    function editInventoryItem(id) { const it = state.inventory.find(x => x.id === id); if (!it) return; const newArea = prompt('تعديل الرصيد (م²):', it.area); if (newArea === null) return; const newPrice = prompt('تعديل سعر الجملة/م²:', it.wholesalePrice || 0); if (newPrice === null) return; it.area = Math.max(0, Number(newArea || 0)); it.wholesalePrice = Math.max(0, Number(newPrice || 0)); saveState(); toast('تم التعديل'); renderAll(); }
+    function deleteInventoryItem(id) { if (!confirm('حذف هذا الصنف من المستودع؟')) return; state.inventory = state.inventory.filter(x => x.id !== id); saveState(); toast('تم الحذف'); renderAll(); }
+    function openWasteModal(id) { const it = state.inventory.find(x => x.id === id); if (!it) return; openStrictModal('waste-' + it.id, `<div class="invoice-header"><div><h3 style="margin:0">تنقيص هدر — ${it.name} (${it.thickness} سم)</h3></div><div>الرصيد: <strong>${Number(it.area).toFixed(2)} م²</strong></div></div><div class="grid"><label>كمية الهدر (م²) <input type="number" id="wasteAreaInput" step="0.01" min="0.01" max="${it.area}" inputmode="decimal" /></label><label>سبب الهدر <input type="text" id="wasteReasonInput" placeholder="مثال: كسر أثناء القص" /></label><label>التاريخ <input type="date" id="wasteDateInput" value="${new Date().toISOString().slice(0,10)}" /></label></div><div class="actions"><button class="btn-warn" onclick="saveWaste('${it.id}')">تأكيد خصم الهدر</button><button class="btn-soft" onclick="closeModal()">إلغاء</button></div>`); }
+    function saveWaste(id) { const it = state.inventory.find(x => x.id === id); if (!it) return; const area = Number(document.getElementById('wasteAreaInput').value || 0); const reason = norm(document.getElementById('wasteReasonInput').value) || 'هدر قص/تشغيل'; const date = document.getElementById('wasteDateInput').value || new Date().toISOString().slice(0,10); if (area <= 0 || area > Number(it.area)) return toast('كمية الهدر غير صحيحة'); it.area = Number((Number(it.area) - area).toFixed(3)); state.wasteLog.unshift({ id: 'wst-' + Date.now(), invId: it.id, itemLabel: `${it.name} (${it.thickness} سم)`, area, reason, date }); saveState(); closeModal(); toast('تم خصم الهدر وحفظه'); renderAll(); }
+    function delWaste(wid) { const w = state.wasteLog.find(x => x.id === wid); if (!w) return; const it = state.inventory.find(x => x.id === w.invId); if (it) it.area = Number((Number(it.area) + Number(w.area)).toFixed(3)); state.wasteLog = state.wasteLog.filter(x => x.id !== wid); saveState(); renderAll(); }
+
+    function updateSupportStock() { state.supportsStock = Math.max(0, Math.floor(Number(document.getElementById('supportStockInput').value || 0))); saveState(); toast('تم التحديث'); renderAll(); }
+    function updatePurchasePreview() { const a = Number(document.getElementById('purArea').value || 0), p = Number(document.getElementById('purPriceSqm').value || 0), c = document.getElementById('purCur').value; document.getElementById('purPreview').textContent = `إجمالي الفاتورة المحسوب: ${fmt(a * p, c)}`; }
+    function updateSupportPreview() { const q = Number(document.getElementById('supSupportQty').value || 0), p = Number(document.getElementById('supSupportPrice').value || 0), c = document.getElementById('supSupportCur').value; document.getElementById('supSupportPreview').textContent = `إجمالي الوقافات المحسوب: ${fmt(q * p, c)}`; }
+    function addPurchase() { const supName = norm(document.getElementById('purSupplier').value), stone = norm(document.getElementById('purStone').value), thick = Number(document.getElementById('purThick').value || 0), area = Number(document.getElementById('purArea').value || 0), priceSqm = Number(document.getElementById('purPriceSqm').value || 0), cur = document.getElementById('purCur').value, paid = Number(document.getElementById('purPaid').value || 0), date = document.getElementById('purDate').value || new Date().toISOString().slice(0,10); if (!supName || !stone || area <= 0 || priceSqm <= 0) return toast('أكمل البيانات'); const sup = ensureSupplier(supName), inv = mergeInv(stone, thick, area, priceSqm, cur), total = Number((area * priceSqm).toFixed(2)); state.purchases.unshift({ id: 'pur-' + Date.now(), supplierId: sup.id, supplierName: sup.name, stoneName: `${inv.name} (${inv.thickness} سم)`, qtyLabel: `${area} م²`, unitPrice: priceSqm, currency: cur, total, paid, date }); if (paid > 0) state.cash.unshift({ id: 'c-' + Date.now(), type: 'out', currency: cur, amount: paid, party: sup.name, supplierId: sup.id, note: 'شراء ' + inv.name, date }); document.getElementById('purStone').value = ''; document.getElementById('purArea').value = ''; document.getElementById('purPriceSqm').value = ''; updatePurchasePreview(); saveState(); toast('تم الحفظ'); renderAll(); }
+    function addSupportPurchase() { const supName = norm(document.getElementById('supSupportName').value), qty = Math.floor(Number(document.getElementById('supSupportQty').value || 0)), price = Number(document.getElementById('supSupportPrice').value || 0), cur = document.getElementById('supSupportCur').value, paid = Number(document.getElementById('supSupportPaid').value || 0), date = document.getElementById('supSupportDate').value || new Date().toISOString().slice(0,10); if (!supName || qty <= 0 || price <= 0) return toast('أكمل البيانات'); const sup = ensureSupplier(supName), total = Number((qty * price).toFixed(2)); state.supportsStock = Number(state.supportsStock || 0) + qty; state.purchases.unshift({ id: 'pur-' + Date.now(), supplierId: sup.id, supplierName: sup.name, stoneName: 'وقافات مجلى', qtyLabel: `${qty} قطعة`, unitPrice: price, currency: cur, total, paid, date }); if (paid > 0) state.cash.unshift({ id: 'c-' + Date.now(), type: 'out', currency: cur, amount: paid, party: sup.name, supplierId: sup.id, note: 'وقافات مجلى', date }); document.getElementById('supSupportQty').value = ''; document.getElementById('supSupportPrice').value = ''; updateSupportPreview(); saveState(); toast('تم الحفظ'); renderAll(); }
+
+    function addDraftRow() { draftRows.push({ invId: state.inventory[0]?.id || '', lengthCm: 100, widthCm: 25, qty: 4 }); renderDraft(); }
+    function delDraftRow(i) { draftRows.splice(i, 1); renderDraft(); }
+    function updateDraftField(i, f, v) { draftRows[i][f] = v; updateDraftTotals(); }
+    function updateDraftTotals() { const cur = document.getElementById('saleCur').value, p = Number(document.getElementById('salePriceSqm').value || 0), d = Number(document.getElementById('saleDiscount').value || 0); let area = 0; draftRows.forEach((r, i) => { const a = (r.lengthCm/100)*(r.widthCm/100)*r.qty; area += a; const el = document.getElementById(`row-a-${i}`), te = document.getElementById(`row-t-${i}`); if (el) el.textContent = a.toFixed(2); if (te) te.textContent = fmt(a * p, cur); }); document.getElementById('draftSummary').textContent = `المساحة: ${area.toFixed(2)} م² | الصافي: ${fmt(Math.max(0, area * p - d), cur)}`; }
+    function renderDraft() { if (!draftRows.length) draftRows.push({ invId: state.inventory[0]?.id || '', lengthCm: 100, widthCm: 25, qty: 4 }); document.getElementById('draftBody').innerHTML = draftRows.map((r, i) => `<tr><td><select onchange="updateDraftField(${i},'invId',this.value)">${state.inventory.map(inv=>`<option value="${inv.id}" ${inv.id===r.invId?'selected':''}>${inv.name} (${inv.area} م²)</option>`).join('')}</select></td><td><input type="number" value="${r.lengthCm}" oninput="updateDraftField(${i},'lengthCm',this.value)" style="width:70px" /></td><td><input type="number" value="${r.widthCm}" oninput="updateDraftField(${i},'widthCm',this.value)" style="width:70px" /></td><td><input type="number" value="${r.qty}" oninput="updateDraftField(${i},'qty',this.value)" style="width:60px" /></td><td id="row-a-${i}">0</td><td id="row-t-${i}">$0</td><td><button class="btn-danger btn-sm" onclick="delDraftRow(${i})">×</button></td></tr>`).join(''); updateDraftTotals(); }
+    function saveSale() { const customer = norm(document.getElementById('saleCustomer').value) || 'زبون نقدي', cur = document.getElementById('saleCur').value, p = Number(document.getElementById('salePriceSqm').value || 0), d = Number(document.getElementById('saleDiscount').value || 0), paid = Number(document.getElementById('salePaid').value || 0), date = document.getElementById('saleDate').value || new Date().toISOString().slice(0,10); let totalStone = 0; const low = []; const items = draftRows.map(r => { const inv = state.inventory.find(x => x.id === r.invId); const area = (r.lengthCm/100)*(r.widthCm/100)*r.qty; if (!inv || inv.area < area) return null; inv.area = Number((inv.area - area).toFixed(3)); if (inv.area <= Number(inv.minArea ?? 10)) low.push(inv.name); totalStone += area * p; return { stoneName: inv.name, area, stoneAmt: area * p }; }); if (items.includes(null)) return toast('الرصيد غير كافٍ'); const total = Math.max(0, totalStone - d), invNo = 'INV-' + String(state.sales.length + 1).padStart(4, '0'); state.sales.unshift({ id: 'sl-' + Date.now(), invNo, customer, currency: cur, discount: d, total, paid, date, items }); if (paid > 0) state.cash.unshift({ id: 'c-' + Date.now(), type: 'in', currency: cur, amount: paid, party: customer, note: 'فاتورة ' + invNo, date }); draftRows = []; saveState(); toast(low.length ? `تنبيه نفاذ: ${low.join('، ')}` : 'تم الحفظ'); renderAll(); }
+
+    function renderSinkSelects() { document.getElementById('sinkGraniteId').innerHTML = state.granites.map(g => `<option value="${g.id}">${g.name} (${fmt(g.price)})</option>`).join(''); document.getElementById('sinkInvId').innerHTML = `<option value="">اختر البضاعة</option>` + state.inventory.map(inv => `<option value="${inv.id}">${inv.name} (${inv.area} م²)</option>`).join(''); document.getElementById('sinkTableProcId').innerHTML = `<option value="">بدون</option>` + state.tableProcessing.map(p => `<option value="${p.id}">${p.name}</option>`).join(''); }
+    function calcSink() { const g = state.granites.find(x => x.id === document.getElementById('sinkGraniteId').value) || state.granites[0], gPrice = Number(g?.price || 0), shape = document.getElementById('sinkShape').value, lenA = Number(document.getElementById('sinkLenA').value || 0), lenB = Number(document.getElementById('sinkLenB').value || 0), effB = shape === 'L' ? Math.max(0, lenB - 65) : 0, totalCm = lenA + effB, sinkArea = (lenA*65 + effB*65)/10000; const cut = Number(document.getElementById('sinkTableCut').value || 0), tProc = state.tableProcessing.find(p => p.id === document.getElementById('sinkTableProcId').value), tCost = tProc ? Math.max(0, totalCm - cut)/100 * tProc.price : 0; const hasBowl = document.getElementById('hasSinkBowl').checked, bowlPrice = hasBowl ? Number(document.getElementById('sinkBowlPrice').value || 0) : 0, discount = Number(document.getElementById('sinkDiscount').value || 0), supportsCount = document.getElementById('hasSupports').checked ? Math.max(1, Math.ceil(totalCm/85)) : 0; const totalAreaUsed = sinkArea + (document.getElementById('hasLegs').checked ? Number(document.getElementById('legsCount').value||1)*0.65 : 0); const total = Math.max(0, sinkArea*gPrice + tCost + (document.getElementById('hasCutout').checked ? Number(document.getElementById('cutoutPrice').value||0) : 0) + bowlPrice - discount); lastSinkCalc = { shape, lenA, lenB, totalAreaUsed, supportsCount, hasSinkBowl: hasBowl, sinkBowlPrice: bowlPrice, discount, total }; document.getElementById('sinkBreakdown').innerHTML = `المساحة: <strong>${totalAreaUsed.toFixed(2)} م²</strong> | الجرن: <strong>${hasBowl ? fmt(bowlPrice) : 'لا يوجد'}</strong> | الخصم: <strong>${fmt(discount)}</strong> | الصافي: <strong>${fmt(total)}</strong>`; }
+    function saveSinkInvoice() { calcSink(); const inv = state.inventory.find(x => x.id === document.getElementById('sinkInvId').value); if (!inv) return toast('اختر البضاعة من المستودع'); if (inv.area < lastSinkCalc.totalAreaUsed) return toast('الرصيد غير كافٍ'); inv.area = Number((inv.area - lastSinkCalc.totalAreaUsed).toFixed(3)); const customer = norm(document.getElementById('sinkCustomer').value) || 'زبون نقدي', date = document.getElementById('sinkDate').value || new Date().toISOString().slice(0,10), paid = Number(document.getElementById('sinkPaid').value || 0), invNo = 'SINK-' + String(state.sinks.length + 1).padStart(4, '0'); const rec = Object.assign({ id: 'sk-' + Date.now(), invNo, customer, date }, lastSinkCalc); state.sinks.unshift(rec); if (paid > 0) state.cash.unshift({ id: 'c-' + Date.now(), type: 'in', currency: 'USD', amount: paid, party: customer, note: invNo, date }); saveState(); renderAll(); openSinkModal(rec.id); }
+
+    function openSinkModal(id) { const s = state.sinks.find(x => x.id === id); if (!s) return; const legB = s.shape === 'L' ? `<rect x="20" y="78" width="58" height="120" rx="4" fill="#cbbda9" stroke="#694726" stroke-width="2" /><text x="49" y="142" text-anchor="middle" font-size="12">${s.lenB} سم</text>` : ''; openStrictModal('sink-' + s.id, `<div class="invoice-header"><div><h2 style="margin:0">${COMPANY.name}</h2><div>${COMPANY.phone}</div></div><div><strong>${s.invNo}</strong><br/>${s.customer}</div></div><div style="text-align:center"><svg viewBox="0 0 280 220" width="210" height="160"><rect x="20" y="20" width="240" height="58" rx="4" fill="#d9cfc4" stroke="#694726" stroke-width="2" /><text x="140" y="54" text-anchor="middle" font-size="13">${s.lenA} سم</text>${legB}</svg></div><p>المساحة: <strong>${s.totalAreaUsed.toFixed(2)} م²</strong></p>${s.hasSinkBowl ? `<p>الجرن: <strong>${fmt(s.sinkBowlPrice)}</strong></p>` : ''}<p>الخصم: <strong>${fmt(s.discount)}</strong> | الصافي: <strong>${fmt(s.total)}</strong></p><div class="actions no-print"><button class="btn-primary" onclick="window.print()">طباعة صفحة واحدة</button><button class="btn-soft" onclick="closeModal()">إغلاق</button></div>`); }
+    function openSaleModal(id) { const s = state.sales.find(x => x.id === id); if (!s) return; openStrictModal('sale-' + s.id, `<div class="invoice-header"><div><h2 style="margin:0">${COMPANY.name}</h2><div>${COMPANY.phone}</div></div><div><strong>${s.invNo}</strong><br/>${s.customer}</div></div><p>الخصم: ${fmt(s.discount, s.currency)} | الصافي: <strong>${fmt(s.total, s.currency)}</strong></p><div class="actions no-print"><button class="btn-primary" onclick="window.print()">طباعة صفحة واحدة</button><button class="btn-soft" onclick="closeModal()">إغلاق</button></div>`); }
+    function openPurModal(id) { const p = state.purchases.find(x => x.id === id); if (!p) return; openStrictModal('pur-' + p.id, `<div class="invoice-header"><div><h2 style="margin:0">${COMPANY.name}</h2><div>${COMPANY.phone}</div></div><div><strong>${p.supplierName}</strong></div></div><p>${p.stoneName} — ${p.qtyLabel} — <strong>${fmt(p.total, p.currency)}</strong></p><div class="actions no-print"><button class="btn-primary" onclick="window.print()">طباعة صفحة واحدة</button><button class="btn-soft" onclick="closeModal()">إغلاق</button></div>`); }
+    function resetState() { if (confirm('إعادة ضبط البيانات؟')) { safetySnapshot = JSON.parse(JSON.stringify(state)); state = initState(); selectedPersonId = ''; selectedCarverId = ''; selectedMillId = ''; saveState(); renderAll(); } }
+
+    function renderPersonsSection() {
+      if (!state.persons.find(p => p.id === selectedPersonId)) selectedPersonId = state.persons[0]?.id || '';
+      document.getElementById('personChips').innerHTML = state.persons.map(p => `<button class="person-chip ${p.id===selectedPersonId?'active':''}" onclick="selectPerson('${p.id}')">${p.name}</button>`).join('');
+      document.getElementById('activePersonId').innerHTML = state.persons.map(p => `<option value="${p.id}" ${p.id===selectedPersonId?'selected':''}>${p.name}</option>`).join('');
+      const p = state.persons.find(x => x.id === selectedPersonId);
+      if (p) { const depUsd = p.transactions.filter(t=>t.type==='deposit'&&t.currency==='USD').reduce((a,b)=>a+b.amount,0), witUsd = p.transactions.filter(t=>t.type==='withdraw'&&t.currency==='USD').reduce((a,b)=>a+b.amount,0), depSyp = p.transactions.filter(t=>t.type==='deposit'&&t.currency==='SYP').reduce((a,b)=>a+b.amount,0), witSyp = p.transactions.filter(t=>t.type==='withdraw'&&t.currency==='SYP').reduce((a,b)=>a+b.amount,0); document.getElementById('activePersonSummary').textContent = `${p.name} | USD: ${fmt(depUsd-witUsd,'USD')} | SYP: ${fmt(depSyp-witSyp,'SYP')}`; document.getElementById('personTxBody').innerHTML = p.transactions.map(t => `<tr><td>${t.date}</td><td>${t.type==='deposit'?'إيداع':'سحب'}</td><td>${t.note||'-'}</td><td>${t.source||'-'}</td><td>${fmt(t.amount,t.currency)}</td><td><button class="btn-danger btn-sm" onclick="delPersonTx('${p.id}','${t.id}')">×</button></td></tr>`).join(''); } else { document.getElementById('activePersonSummary').textContent = ''; document.getElementById('personTxBody').innerHTML = ''; }
+      document.getElementById('personsSummaryBody').innerHTML = state.persons.map(x => { const depUsd = x.transactions.filter(t=>t.type==='deposit'&&t.currency==='USD').reduce((a,b)=>a+b.amount,0), witUsd = x.transactions.filter(t=>t.type==='withdraw'&&t.currency==='USD').reduce((a,b)=>a+b.amount,0), depSyp = x.transactions.filter(t=>t.type==='deposit'&&t.currency==='SYP').reduce((a,b)=>a+b.amount,0), witSyp = x.transactions.filter(t=>t.type==='withdraw'&&t.currency==='SYP').reduce((a,b)=>a+b.amount,0); return `<tr><td><strong>${x.name}</strong></td><td>${fmt(depUsd,'USD')}</td><td>${fmt(witUsd,'USD')}</td><td>${fmt(depUsd-witUsd,'USD')}</td><td>${fmt(depSyp-witSyp,'SYP')}</td><td><button class="btn-soft btn-sm" onclick="openPersonStatement('${x.id}')">PDF</button></td></tr>`; }).join('');
+    }
+    function renderCarversSection() {
+      if (!state.carvers.find(c => c.id === selectedCarverId)) selectedCarverId = state.carvers[0]?.id || '';
+      document.getElementById('carverChips').innerHTML = state.carvers.map(c => `<button class="person-chip ${c.id===selectedCarverId?'active':''}" onclick="selectCarver('${c.id}')">${c.name}</button>`).join('');
+      document.getElementById('activeCarverId').innerHTML = state.carvers.map(c => `<option value="${c.id}" ${c.id===selectedCarverId?'selected':''}>${c.name}</option>`).join('');
+      const c = state.carvers.find(x => x.id === selectedCarverId);
+      if (c) { const wUsd = c.entries.filter(e=>e.type==='work'&&e.currency==='USD').reduce((a,b)=>a+b.amount,0), pUsd = c.entries.filter(e=>e.type==='payment'&&e.currency==='USD').reduce((a,b)=>a+b.amount,0), wSyp = c.entries.filter(e=>e.type==='work'&&e.currency==='SYP').reduce((a,b)=>a+b.amount,0), pSyp = c.entries.filter(e=>e.type==='payment'&&e.currency==='SYP').reduce((a,b)=>a+b.amount,0); document.getElementById('activeCarverSummary').textContent = `${c.name} | متبقي USD: ${fmt(wUsd-pUsd,'USD')} | متبقي SYP: ${fmt(wSyp-pSyp,'SYP')}`; document.getElementById('carverEntriesBody').innerHTML = c.entries.map(e => `<tr><td>${e.date}</td><td><span class="badge ${e.type==='work'?'badge-in':'badge-out'}">${e.type==='work'?'فاتورة عمل':'دفعة'}</span></td><td>${e.ref}</td><td>${e.source||'يدوي'}</td><td>${fmt(e.amount,e.currency)}</td><td><button class="btn-danger btn-sm" onclick="delCarverEntry('${c.id}','${e.id}')">×</button></td></tr>`).join(''); } else { document.getElementById('activeCarverSummary').textContent = ''; document.getElementById('carverEntriesBody').innerHTML = ''; }
+      document.getElementById('carversSummaryBody').innerHTML = state.carvers.map(x => { const wUsd = x.entries.filter(e=>e.type==='work'&&e.currency==='USD').reduce((a,b)=>a+b.amount,0), pUsd = x.entries.filter(e=>e.type==='payment'&&e.currency==='USD').reduce((a,b)=>a+b.amount,0), wSyp = x.entries.filter(e=>e.type==='work'&&e.currency==='SYP').reduce((a,b)=>a+b.amount,0), pSyp = x.entries.filter(e=>e.type==='payment'&&e.currency==='SYP').reduce((a,b)=>a+b.amount,0); return `<tr><td><strong>${x.name}</strong></td><td>${fmt(wUsd,'USD')}</td><td>${fmt(pUsd,'USD')}</td><td>${fmt(wUsd-pUsd,'USD')}</td><td>${fmt(wSyp-pSyp,'SYP')}</td><td><button class="btn-soft btn-sm" onclick="openCarverStatement('${x.id}')">PDF</button></td></tr>`; }).join('');
+    }
+    function renderMillsSection() {
+      if (!state.mills.find(m => m.id === selectedMillId)) selectedMillId = state.mills[0]?.id || '';
+      document.getElementById('millChips').innerHTML = state.mills.map(m => `<button class="person-chip ${m.id===selectedMillId?'active':''}" onclick="selectMill('${m.id}')">${m.name}</button>`).join('');
+      document.getElementById('activeMillId').innerHTML = state.mills.map(m => `<option value="${m.id}" ${m.id===selectedMillId?'selected':''}>${m.name}</option>`).join('');
+      const m = state.mills.find(x => x.id === selectedMillId);
+      if (m) {
+        const calcBal = (cur) => m.transactions.filter(t=>t.currency===cur).reduce((s,t)=>s + (t.dir==='in' ? (t.total - t.paid) : -(t.total - t.paid)), 0);
+        document.getElementById('activeMillSummary').textContent = `${m.name} | رصيد USD: ${fmt(calcBal('USD'),'USD')} | رصيد SYP: ${fmt(calcBal('SYP'),'SYP')}`;
+        document.getElementById('millTxBody').innerHTML = m.transactions.map(t => `<tr><td>${t.date}</td><td><span class="badge ${t.dir==='in'?'badge-in':'badge-warn'}">${t.dir==='in'?'أخذنا منهم':'أخذوا منا'}</span></td><td>${t.stone}</td><td>${t.area}</td><td>${t.supDir==='in'?`أخذنا ${t.supQty}`:t.supDir==='out'?`أعطينا ${t.supQty}`:'-'}</td><td>${fmt(t.total,t.currency)}</td><td>${fmt(t.paid,t.currency)}</td><td><button class="btn-danger btn-sm" onclick="delMillTx('${m.id}','${t.id}')">×</button></td></tr>`).join('');
+      } else { document.getElementById('activeMillSummary').textContent = ''; document.getElementById('millTxBody').innerHTML = ''; }
+      document.getElementById('millsSummaryBody').innerHTML = state.mills.map(x => { const bUsd = x.transactions.filter(t=>t.currency==='USD').reduce((s,t)=>s+(t.dir==='in'?(t.total-t.paid):-(t.total-t.paid)),0), bSyp = x.transactions.filter(t=>t.currency==='SYP').reduce((s,t)=>s+(t.dir==='in'?(t.total-t.paid):-(t.total-t.paid)),0); return `<tr><td><strong>${x.name}</strong></td><td>${fmt(bUsd,'USD')}</td><td>${fmt(bSyp,'SYP')}</td><td><button class="btn-soft btn-sm" onclick="openMillStatement('${x.id}')">PDF</button></td></tr>`; }).join('') || '<tr><td colspan="4">لا توجد مناشر مضافة</td></tr>';
+    }
+    function renderAll() {
+      let usd = 0, syp = 0; state.cash.forEach(c => { const s = c.type === 'in' ? 1 : -1; if (c.currency === 'USD') usd += s*c.amount; else syp += s*c.amount; });
+      document.getElementById('kpiUsd').textContent = fmt(usd, 'USD'); document.getElementById('kpiSyp').textContent = fmt(syp, 'SYP');
+      document.getElementById('kpiArea').textContent = state.inventory.reduce((s,i)=>s+Number(i.area||0),0).toFixed(2) + ' م²';
+      document.getElementById('kpiSupports').textContent = Number(state.supportsStock||0) + ' قطعة';
+      document.getElementById('supportStockInput').value = Number(state.supportsStock||0);
+      document.getElementById('partiesList').innerHTML = [...new Set([...state.persons.map(p=>p.name), ...state.suppliers.map(s=>s.name), ...state.carvers.map(c=>c.name), ...state.mills.map(m=>m.name)])].map(n=>`<option value="${n}"></option>`).join('');
+      document.getElementById('invNamesList').innerHTML = [...new Set(state.inventory.map(i=>i.name))].map(n=>`<option value="${n}"></option>`).join('');
+      document.getElementById('cashBody').innerHTML = state.cash.map(c => `<tr><td>${c.date}</td><td><span class="badge ${c.type==='in'?'badge-in':'badge-out'}">${c.type==='in'?'قبض':'صرف'}</span></td><td>${c.party||'-'}</td><td>${c.note||'-'}</td><td>${fmt(c.amount,c.currency)}</td><td><button class="btn-danger btn-sm" onclick="delCash('${c.id}')">×</button></td></tr>`).join('');
+      document.getElementById('purBody').innerHTML = state.purchases.map(p => `<tr><td>${p.date}</td><td>${p.supplierName}</td><td>${p.stoneName}</td><td>${p.qtyLabel}</td><td>${fmt(p.total,p.currency)}</td><td><button class="btn-soft btn-sm" onclick="openPurModal('${p.id}')">طباعة</button></td></tr>`).join('');
+      document.getElementById('supBody').innerHTML = state.suppliers.map(s => { const pUsd = state.purchases.filter(p=>p.supplierId===s.id&&p.currency==='USD').reduce((a,b)=>a+b.total,0), dUsd = state.purchases.filter(p=>p.supplierId===s.id&&p.currency==='USD').reduce((a,b)=>a+b.paid,0)+s.payments.filter(x=>x.currency==='USD').reduce((a,b)=>a+b.amount,0), pSyp = state.purchases.filter(p=>p.supplierId===s.id&&p.currency==='SYP').reduce((a,b)=>a+b.total,0), dSyp = state.purchases.filter(p=>p.supplierId===s.id&&p.currency==='SYP').reduce((a,b)=>a+b.paid,0)+s.payments.filter(x=>x.currency==='SYP').reduce((a,b)=>a+b.amount,0); return `<tr><td><strong>${s.name}</strong></td><td>${fmt(pUsd,'USD')}</td><td>${fmt(pUsd-dUsd,'USD')}</td><td>${fmt(pSyp,'SYP')}</td><td>${fmt(pSyp-dSyp,'SYP')}</td><td><button class="btn-soft btn-sm" onclick="openSupplierStatement('${s.id}')">كشف</button></td></tr>`; }).join('');
+      document.getElementById('invBody').innerHTML = state.inventory.map(i => { const low = Number(i.area) <= Number(i.minArea ?? 10); return `<tr><td><strong>${i.name}</strong></td><td>${i.thickness}</td><td>${Number(i.area).toFixed(2)}</td><td>${i.wholesalePrice?fmt(i.wholesalePrice,i.currency):'-'}</td><td><span class="badge ${low?'badge-warn':'badge-in'}">${low?'قليل':'متوفر'}</span></td><td style="white-space:nowrap"><button class="btn-warn btn-sm" onclick="openWasteModal('${i.id}')">هدر</button> <button class="btn-soft btn-sm" onclick="editInventoryItem('${i.id}')">تعديل</button> <button class="btn-danger btn-sm" onclick="deleteInventoryItem('${i.id}')">×</button></td></tr>`; }).join('');
+      document.getElementById('wasteBody').innerHTML = state.wasteLog.map(w => `<tr><td>${w.date}</td><td>${w.itemLabel}</td><td>${Number(w.area).toFixed(2)} م²</td><td>${w.reason}</td><td><button class="btn-danger btn-sm" onclick="delWaste('${w.id}')">×</button></td></tr>`).join('') || '<tr><td colspan="5">لا يوجد هدر مسجل</td></tr>';
+      document.getElementById('salesBody').innerHTML = state.sales.map(s => `<tr><td>${s.invNo}</td><td>${s.customer}</td><td>${fmt(s.discount,s.currency)}</td><td>${fmt(s.total,s.currency)}</td><td><button class="btn-soft btn-sm" onclick="openSaleModal('${s.id}')">طباعة</button></td></tr>`).join('');
+      document.getElementById('sinkBody').innerHTML = state.sinks.map(s => `<tr><td>${s.invNo}</td><td>${s.customer}</td><td>${s.totalAreaUsed.toFixed(2)}</td><td>${fmt(s.discount)}</td><td>${fmt(s.total)}</td><td><button class="btn-soft btn-sm" onclick="openSinkModal('${s.id}')">طباعة</button></td></tr>`).join('');
+      document.getElementById('saleProcId').innerHTML = `<option value="">بدون</option>` + state.processing.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+      renderPersonsSection(); renderCarversSection(); renderMillsSection(); renderDraft(); renderSinkSelects(); calcSink(); updatePurchasePreview(); updateSupportPreview(); updateMillPreview();
+    }
+
+    const today = new Date().toISOString().slice(0,10);
+    ['cashDate','personTxDate','carverDate','millDate','purDate','supSupportDate','saleDate','sinkDate'].forEach(id => { const el = document.getElementById(id); if (el && !el.value) el.value = today; });
+    renderAll();
+  </script>
+</body>
+</html>
